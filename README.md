@@ -48,9 +48,9 @@ A [weekly run](.github/workflows/compliance.yml) compiles the same corpus with C
 `protoc` and with protoc-go and compares the output byte for byte.
 
 <!-- BEGIN COMPLIANCE -->
-**5609 / 5609 comparisons produce byte-identical output to C++ protoc 36.0**
+**5609 / 5609 comparisons produce byte-identical output to C++ protoc 36.2**
 
-Last verified 2026-08-30 · commit `187d7e8` · Go 1.23.12 on ubuntu24 · [run log](https://github.com/wham/protoc-go/actions/runs/33296147848)
+Last verified 2026-12-07 · commit `9c90598` · Go 1.23.12 on ubuntu26 · [run log](https://github.com/wham/protoc-go/actions/runs/47765736754)
 
 <details><summary>Per-suite results</summary>
 
@@ -79,28 +79,28 @@ Last verified 2026-08-30 · commit `187d7e8` · Go 1.23.12 on ubuntu24 · [run l
 
 <details><summary>Performance: C++ protoc vs Go protoc-go vs buf</summary>
 
-Across 16 compile cases: Go faster on 12, C++ faster on 2, tie on 2.
+Across 16 compile cases: Go faster on 10, C++ faster on 2, tie on 4.
 
 | case | variant | cpp ms(±sd) | go ms(±sd) | buf ms(±sd) | go/cpp | cpp peak MB | go peak MB | buf peak MB | go/cpp |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| startup_empty | descriptor | 1.39±0.04 | 1.91±0.06 | 27.52±1.07 | 1.37 | 5.0 | 6.8 | 46.1 | 1.36 |
-| startup_empty | plugin | 3.26±0.06 | 4.07±0.22 | 29.39±0.70 | 1.25 | 5.5 | 7.0 | 46.3 | 1.26 |
-| 01_basic_message | descriptor | 1.52±0.01 | 2.27±0.06 | 27.94±0.75 | 1.49 | 5.0 | 9.1 | 48.6 | 1.81 |
-| 01_basic_message | plugin | 3.68±0.04 | 4.63±0.13 | 31.92±0.76 | 1.26 | 5.5 | 9.1 | 48.5 | 1.64 |
-| bench_tiny | descriptor | 2.74±0.01 | 2.78±0.06 | 31.74±0.44 | 1.01 | 5.5 | 9.4 | 46.4 | 1.69 |
-| bench_tiny | plugin | 6.84±0.21 | 6.88±0.12 | 36.76±0.95 | 1.01 | 7.6 | 9.5 | 48.6 | 1.26 |
-| bench_small | descriptor | 13.65±0.15 | 6.15±0.18 | 72.14±0.86 | 0.45 | 10.3 | 13.4 | 55.0 | 1.31 |
-| bench_small | plugin | 43.93±0.86 | 30.71±0.81 | 98.44±1.30 | 0.70 | 19.0 | 18.9 | 55.3 | 1.00 |
-| bench_medium | descriptor | 75.02±2.10 | 22.27±0.54 | 277.89±4.08 | 0.30 | 34.6 | 31.7 | 92.2 | 0.92 |
-| bench_medium | plugin | 247.01±4.41 | 148.59±3.59 | 412.68±2.63 | 0.60 | 74.1 | 74.0 | 98.2 | 1.00 |
-| bench_large | descriptor | 419.76±7.09 | 96.33±1.39 | 1208.33±22.67 | 0.23 | 138.8 | 106.6 | 281.1 | 0.77 |
-| bench_large | plugin | 1189.67±11.79 | 645.11±7.01 | 1792.75±34.11 | 0.54 | 313.1 | 313.2 | 309.6 | 1.00 |
-| 329_large_stress | descriptor | 75.57±1.41 | 22.26±0.35 | 277.85±2.21 | 0.29 | 34.6 | 31.7 | 96.2 | 0.92 |
-| 329_large_stress | plugin | 247.87±4.07 | 148.51±4.12 | 411.62±2.78 | 0.60 | 74.1 | 74.2 | 98.8 | 1.00 |
-| bench_multi | descriptor | 51.99±1.32 | 15.57±0.22 | 158.37±0.94 | 0.30 | 20.1 | 29.6 | 86.3 | 1.47 |
-| bench_multi | plugin | 174.58±1.59 | 103.43±1.38 | 253.37±1.81 | 0.59 | 53.6 | 53.7 | 90.6 | 1.00 |
-| google_corpus | descriptor | 90.22±0.52 | 31.74±0.39 | n/a | 0.35 | 17.5 | 40.9 | n/a | 2.34 |
-| google_corpus | plugin | 204.39±1.96 | 97.06±2.00 | n/a | 0.47 | 43.8 | 43.8 | n/a | 1.00 |
+| startup_empty | descriptor | 1.05±0.02 | 1.91±0.07 | 23.98±0.92 | 1.82 | 5.1 | 5.3 | 43.2 | 1.05 |
+| startup_empty | plugin | 3.65±1.44 | 4.63±0.11 | 27.63±22.95 | 1.27 | 5.1 | 5.5 | 43.8 | 1.08 |
+| 01_basic_message | descriptor | 1.15±0.03 | 2.13±0.08 | 25.03±0.49 | 1.85 | 4.9 | 6.1 | 44.2 | 1.24 |
+| 01_basic_message | plugin | 4.00±3.57 | 5.31±0.18 | 28.52±0.71 | 1.33 | 4.9 | 6.1 | 44.7 | 1.24 |
+| bench_tiny | descriptor | 1.92±0.02 | 2.65±0.08 | 27.82±0.41 | 1.38 | 5.4 | 6.6 | 44.7 | 1.22 |
+| bench_tiny | plugin | 7.00±0.12 | 7.41±0.80 | 33.32±1.01 | 1.06 | 5.8 | 7.0 | 44.9 | 1.20 |
+| bench_small | descriptor | 9.30±0.15 | 5.42±0.20 | 55.65±1.53 | 0.58 | 10.2 | 7.9 | 52.2 | 0.78 |
+| bench_small | plugin | 36.21±84.37 | 39.05±8.77 | 79.36±1.67 | 1.08 | 16.8 | 16.6 | 51.5 | 0.99 |
+| bench_medium | descriptor | 60.36±1.43 | 18.93±0.20 | 213.74±2.42 | 0.31 | 34.5 | 14.9 | 91.5 | 0.43 |
+| bench_medium | plugin | 236.02±111.14 | 133.91±2.83 | 337.05±15.24 | 0.57 | 71.0 | 70.9 | 94.2 | 1.00 |
+| bench_large | descriptor | 419.90±6.05 | 89.80±2.60 | 940.60±22.84 | 0.21 | 138.7 | 42.9 | 268.2 | 0.31 |
+| bench_large | plugin | 1134.76±21.32 | 601.13±26.22 | 1461.40±31.39 | 0.53 | 312.4 | 314.4 | 309.0 | 1.01 |
+| 329_large_stress | descriptor | 63.01±2.94 | 19.32±1.45 | 207.27±8.59 | 0.31 | 34.5 | 14.8 | 87.7 | 0.43 |
+| 329_large_stress | plugin | 209.70±3.70 | 131.42±2.89 | 324.43±16.09 | 0.63 | 71.4 | 70.6 | 90.6 | 0.99 |
+| bench_multi | descriptor | 37.55±11.42 | 12.21±0.42 | 123.45±4.09 | 0.33 | 20.0 | 14.5 | 84.0 | 0.73 |
+| bench_multi | plugin | 151.08±15.60 | 98.20±10.16 | 213.87±14.87 | 0.65 | 51.7 | 51.9 | 85.9 | 1.00 |
+| google_corpus | descriptor | 60.41±1.09 | 21.41±0.47 | n/a | 0.35 | 17.4 | 20.6 | n/a | 1.18 |
+| google_corpus | plugin | 154.19±2.44 | 83.11±1.91 | n/a | 0.54 | 41.7 | 40.8 | n/a | 0.98 |
 
 buf was not timed on some rows:
 
